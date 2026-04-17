@@ -26,7 +26,7 @@ const ScrollCanvas: React.FC<ScrollCanvasProps> = ({ children }) => {
   useEffect(() => {
     let isMounted = true;
     let loadedCount = 0;
-    const promises = [];
+    const promises: Promise<HTMLImageElement>[] = [];
 
     const preloadImages = async () => {
       for (let i = 1; i <= frameCount; i++) {

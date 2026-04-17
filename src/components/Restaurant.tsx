@@ -123,7 +123,7 @@ const Restaurant: React.FC = () => {
                         transition={{ duration: 0.5 }}
                         className="contents"
                      >
-                        {menuItems[activeCategory].map((item, idx) => (
+                        {menuItems[activeCategory].map((item: MenuItem, idx: number) => (
                            <div key={idx} className="group cursor-pointer">
                               <div className="flex justify-between items-end mb-4 relative pb-2 overflow-hidden">
                                  <h4 className="text-primary font-serif text-xl group-hover:translate-x-2 transition-transform duration-500">{item.name}</h4>
@@ -144,7 +144,13 @@ const Restaurant: React.FC = () => {
    );
 };
 
-const menuItems: any = {
+interface MenuItem {
+  name: string;
+  price: string;
+  description: string;
+}
+
+const menuItems: Record<string, MenuItem[]> = {
    'Starters': [
       { name: 'Mozzarella Dippers', price: '₦40,000', description: 'Fried mozzarella sticks, marinara sauce' },
       { name: 'Buffalo Wings', price: '₦55,000', description: 'Spicy chicken wings, blue cheese sauce, carrot, celery' },
