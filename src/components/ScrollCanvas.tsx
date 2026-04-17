@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 interface ScrollCanvasProps {
   children?: React.ReactNode;
@@ -9,8 +9,6 @@ const ScrollCanvas: React.FC<ScrollCanvasProps> = ({ children }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [images, setImages] = useState<HTMLImageElement[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadProgress, setLoadProgress] = useState(0);
 
   const frameCount = 300;
   
@@ -39,7 +37,6 @@ const ScrollCanvas: React.FC<ScrollCanvasProps> = ({ children }) => {
           img.src = src;
           img.onload = () => {
             loadedCount++;
-            if (isMounted) setLoadProgress(Math.floor((loadedCount / frameCount) * 100));
             resolve(img);
           };
           img.onerror = () => resolve(new Image());
@@ -49,7 +46,6 @@ const ScrollCanvas: React.FC<ScrollCanvasProps> = ({ children }) => {
       const results = await Promise.all(promises);
       if (isMounted) {
         setImages(results);
-        setIsLoading(false);
       }
     };
 

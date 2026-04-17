@@ -33,10 +33,11 @@ const Restaurant: React.FC = () => {
                   className="lg:w-[45%] relative group cursor-pointer"
                >
                   <div className="aspect-[4/3] overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.8)] border border-white/5">
-                     <img
+                     <motion.img
+                        style={{ y: imgY }}
                         src="/img/restaurant/1.jpg"
                         alt="Signature Dining"
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-[1.5s] ease-out"
+                        className="w-full h-full object-cover scale-110 grayscale group-hover:grayscale-0 transition-all duration-[1.5s] ease-out"
                      />
                   </div>
                   {/* Decorative ornament below image as seen in reference */}

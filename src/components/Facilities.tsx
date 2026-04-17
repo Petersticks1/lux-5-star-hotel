@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Wind, Coffee, Smartphone, Shield, Waves, MapPin, Dumbbell, Car, Weight, Wifi, Bed, Heart, CarFront } from 'lucide-react';
+import { Wind, Coffee, Smartphone, Shield, Waves, MapPin, Dumbbell, Car, Wifi, Bed, Heart, CarFront } from 'lucide-react';
 
 const facilities = [
   { title: 'Central A/C', icon: <Wind size={20} strokeWidth={1} />, desc: 'Intelligent climate integration.' },

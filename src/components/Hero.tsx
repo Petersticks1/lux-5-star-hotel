@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 
 const Hero: React.FC = () => {
   const [taglineIndex, setTaglineIndex] = useState(0);
@@ -17,7 +18,7 @@ const Hero: React.FC = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: { 
       opacity: 1,
@@ -28,7 +29,7 @@ const Hero: React.FC = () => {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: { 
       opacity: 1, 
@@ -56,7 +57,7 @@ const Hero: React.FC = () => {
               <motion.span 
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
-                transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
+                transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] as const, delay: 0.6 }}
                 className="block"
               >
                 LUX-5-STAR
@@ -66,7 +67,7 @@ const Hero: React.FC = () => {
               <motion.span 
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
-                transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
+                transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] as const, delay: 0.8 }}
                 className="italic-serif text-primary block"
               >
                 HOTEL
